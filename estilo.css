@@ -45,6 +45,7 @@ a{color:var(--marca)}
 .pino.grupo{background:var(--escuro);padding:6px 12px 6px 6px}.pino.grupo b{font-size:13px}.pino.ouro{background:var(--marca)}.pino.sel{outline:3px solid #fff;box-shadow:0 0 0 5px var(--marca);z-index:999 !important}.pino.planta{transform:translate(-50%,10%)}
 @media(max-width:600px){.pino{padding:4px;font-size:11px}.pino:not(.planta):not(.grupo) span,.pino.grupo span,.pino.planta b{display:none}.pino.planta{padding:5px 9px;transform:translate(-50%,10%)}.pino.grupo{padding:4px}}
 @media(max-width:800px){.mapa-caixa{height:520px}.mapa-lista{top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:62%}}
+@media(max-width:600px){.mapa-chips{right:8px;left:8px;gap:5px}.mapa-chips button{padding:8px 11px;font-size:13px}.mapa-cheia{display:none}}
 
 /* Cabeçalho */
 .cabeca{background:var(--superficie);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:50}

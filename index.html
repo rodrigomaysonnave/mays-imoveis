@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://maysimoveis.com/">
 <meta property="og:image" content="fotos/MI-0009-1788444564260-em4jqu-1400.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./estilo.css?v=61d7d6577c79">
+<link rel="stylesheet" href="./estilo.css?v=4e7dbc346c01">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241C14'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%239B7B5A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Maysonnave Imóveis", "url": "https://maysimoveis.com", "areaServed": {"@type": "City", "name": "Pelotas", "addressRegion": "RS"}, "telephone": "+5553991276960", "sameAs": ["https://www.instagram.com/rodrigomaysonnave/"]}</script>
 <script>
@@ -1084,7 +1084,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     const m = new google.maps.Map(document.getElementById('mapaCanvas'), {center:{lat:-31.76,lng:-52.33}, zoom:12,
       streetViewControl:false, fullscreenControl:false, cameraControl:false, gestureHandling:'cooperative', clickableIcons:false,
       zoomControl:true, zoomControlOptions:{position:google.maps.ControlPosition.LEFT_BOTTOM},
-      mapTypeControl:true, mapTypeControlOptions:{position:google.maps.ControlPosition.LEFT_BOTTOM},
+      mapTypeControl:innerWidth > 800, mapTypeControlOptions:{position:google.maps.ControlPosition.LEFT_BOTTOM},
       styles:[{featureType:'poi.business', stylers:[{visibility:'off'}]}, {featureType:'transit', elementType:'labels.icon', stylers:[{visibility:'off'}]}]});
     const ov = new google.maps.OverlayView(); ov.onAdd = ov.onRemove = () => {};
     // A projeção só existe depois do primeiro draw: é ele que avisa que dá para desenhar.
@@ -1104,7 +1104,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
       },
       enquadra(pts){
         const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend({lat:p[0], lng:p[1]}));
-        m.fitBounds(b, {top:90, right:60, bottom:60, left:60}); google.maps.event.addListenerOnce(m, 'idle', () => { if (m.getZoom() > 16) m.setZoom(16); });
+        m.fitBounds(b, innerWidth < 600 ? {top:62, right:14, bottom:28, left:14} : {top:90, right:60, bottom:60, left:60}); google.maps.event.addListenerOnce(m, 'idle', () => { if (m.getZoom() > 16) m.setZoom(16); });
       },
       desloca: (x, y) => m.panBy(x, y),
       aoClicar: fn => m.addListener('click', fn),
