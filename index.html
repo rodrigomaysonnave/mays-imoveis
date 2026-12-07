@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://maysimoveis.com/">
 <meta property="og:image" content="fotos/MI-0009-1788444564260-em4jqu-1400.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./estilo.css?v=96a1816d9022">
+<link rel="stylesheet" href="./estilo.css?v=61d7d6577c79">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241C14'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%239B7B5A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Maysonnave Imóveis", "url": "https://maysimoveis.com", "areaServed": {"@type": "City", "name": "Pelotas", "addressRegion": "RS"}, "telephone": "+5553991276960", "sameAs": ["https://www.instagram.com/rodrigomaysonnave/"]}</script>
 <script>
@@ -1029,17 +1029,16 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   
 <section class="secao mapa-home" id="mapa" aria-labelledby="mapaTitulo">
   <div class="secao-barra"><h2 id="mapaTitulo">Imóveis no mapa</h2><span id="mapaConta"></span></div>
-  <div class="mapa-chips" role="group" aria-label="Filtrar por tipo">
-    <button type="button" class="on" data-t="">Todos</button>
-    <button type="button" data-t="casa">Casas</button>
-    <button type="button" data-t="apto">Apartamentos</button>
-    <button type="button" data-t="terreno">Terrenos</button>
-  </div>
-  <div class="mapa-caixa">
+  <div class="mapa-caixa" id="mapaCaixa">
     <div id="mapaCanvas" role="application" aria-label="Mapa dos imóveis"></div>
-    <aside class="mapa-lista" id="mapaLista" aria-live="polite">
-      <p class="mapa-dica">Toque num marcador para ver os imóveis daquele local.</p>
-    </aside>
+    <div class="mapa-chips" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="on" data-t="">Todos</button>
+      <button type="button" data-t="casa">Casas</button>
+      <button type="button" data-t="apto">Apartamentos</button>
+      <button type="button" data-t="terreno">Terrenos</button>
+    </div>
+    <button type="button" class="mapa-cheia" id="mapaCheia" hidden aria-label="Tela cheia">⛶</button>
+    <aside class="mapa-lista" id="mapaLista" aria-live="polite" hidden></aside>
   </div>
 </section>
 <script>
@@ -1055,12 +1054,26 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
   const visivel = g => itens(g).length > 0 || (g.p && (!filtro || (filtro === 'apto' && g.v)));
   function pintaLista(g){
     const l = itens(g), box = document.getElementById('mapaLista');
-    box.innerHTML = '<div class="mapa-cab"><b>' + esc(g.n) + '</b><span>' + (g.p ? 'Na planta' : l.length + (l.length===1?' imóvel':' imóveis')) + '</span>' +
+    box.innerHTML = '<div class="mapa-cab"><button type="button" class="mapa-x" aria-label="Fechar">×</button><b>' + esc(g.n) + '</b><span>' + (g.p ? 'Na planta' : l.length + (l.length===1?' imóvel':' imóveis')) + '</span>' +
       (g.u ? '<a href="' + g.u + '">' + (g.p ? 'Ver empreendimento →' : 'Ver condomínio →') + '</a>' : '') + '</div>' +
       (g.p && g.f ? '<a href="' + g.u + '"><img class="mapa-capa" src="' + g.f + '" alt="' + esc(g.n) + '"></a>' : '') +
       l.map(x => '<a class="mapa-item" href="imovel/' + x.s + '/">' +
-        (x.f ? '<img src="' + x.f + '" alt="" loading="lazy" width="96" height="72">' : '<i></i>') +
+        (x.f ? '<img src="' + x.f + '" alt="" loading="lazy" width="112" height="84">' : '<i></i>') +
         '<span><b>' + esc(x.ti) + '</b><em>' + brl(x.v) + (x.a ? ' / mês' : '') + '</em></span></a>').join('');
+    box.hidden = false; box.scrollTop = 0;
+    box.querySelector('.mapa-x').addEventListener('click', fecha);
+  }
+  function fecha(){
+    const box = document.getElementById('mapaLista');
+    if (box.hidden) return;
+    box.hidden = true; ativo = null; desenha();
+  }
+  // Abre a janela e, se ela cobrir o marcador clicado, afasta o mapa para ele continuar visível.
+  function abre(g){
+    ativo = g; pintaLista(g); desenha();
+    const box = document.getElementById('mapaLista'), p = mapa.ponto(g.la, g.lo), c = document.getElementById('mapaCanvas');
+    if (innerWidth > 800) { const limite = c.clientWidth - box.offsetWidth - 110; if (p.x > limite) mapa.desloca(p.x - limite, 0); }
+    else { const limite = c.clientHeight - box.offsetHeight - 24; if (p.y > limite) mapa.desloca(0, p.y - limite); }
   }
 
   // Um "motor" por fornecedor: o resto do código não sabe qual mapa está na tela.
@@ -1069,7 +1082,9 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 
   function motorGoogle(){
     const m = new google.maps.Map(document.getElementById('mapaCanvas'), {center:{lat:-31.76,lng:-52.33}, zoom:12,
-      streetViewControl:false, mapTypeControl:true, fullscreenControl:true, gestureHandling:'cooperative', clickableIcons:false,
+      streetViewControl:false, fullscreenControl:false, cameraControl:false, gestureHandling:'cooperative', clickableIcons:false,
+      zoomControl:true, zoomControlOptions:{position:google.maps.ControlPosition.LEFT_BOTTOM},
+      mapTypeControl:true, mapTypeControlOptions:{position:google.maps.ControlPosition.LEFT_BOTTOM},
       styles:[{featureType:'poi.business', stylers:[{visibility:'off'}]}, {featureType:'transit', elementType:'labels.icon', stylers:[{visibility:'off'}]}]});
     const ov = new google.maps.OverlayView(); ov.onAdd = ov.onRemove = () => {};
     // A projeção só existe depois do primeiro draw: é ele que avisa que dá para desenhar.
@@ -1089,14 +1104,17 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
       },
       enquadra(pts){
         const b = new google.maps.LatLngBounds(); pts.forEach(p => b.extend({lat:p[0], lng:p[1]}));
-        m.fitBounds(b, 60); google.maps.event.addListenerOnce(m, 'idle', () => { if (m.getZoom() > 16) m.setZoom(16); });
+        m.fitBounds(b, {top:90, right:60, bottom:60, left:60}); google.maps.event.addListenerOnce(m, 'idle', () => { if (m.getZoom() > 16) m.setZoom(16); });
       },
+      desloca: (x, y) => m.panBy(x, y),
+      aoClicar: fn => m.addListener('click', fn),
       pronto: fn => { aoFicarPronto = fn; if (desenhou) fn(); },
       aoZoom: fn => m.addListener('zoom_changed', () => google.maps.event.addListenerOnce(m, 'idle', fn))
     };
   }
   function motorLeaflet(){
-    const m = L.map('mapaCanvas', {scrollWheelZoom:false}).setView([-31.76,-52.33], 12);
+    const m = L.map('mapaCanvas', {scrollWheelZoom:false, zoomControl:false}).setView([-31.76,-52.33], 12);
+    L.control.zoom({position:'bottomleft'}).addTo(m);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(m);
     return {
       ponto: (la, lo) => m.latLngToContainerPoint([la, lo]),
@@ -1105,6 +1123,8 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
         k.on('click', clique); return () => k.remove();
       },
       enquadra: pts => m.fitBounds(pts, {padding:[60,60], maxZoom:16}),
+      desloca: (x, y) => m.panBy([x, y]),
+      aoClicar: fn => m.on('click', fn),
       pronto: fn => m.whenReady(fn),
       aoZoom: fn => m.on('zoomend', fn)
     };
@@ -1117,28 +1137,33 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     // Junta marcadores que ficariam em cima um do outro; o zoom desfaz o grupo.
     const cl = [];
     vis.forEach(v => {
-      const c = !v.g.p && cl.find(c => !c.m[0].g.p && Math.hypot(c.p.x - v.p.x, c.p.y - v.p.y) < (innerWidth < 600 ? 55 : 90));
+      const c = !v.g.p && cl.find(c => !c.m[0].g.p && Math.hypot(c.p.x - v.p.x, c.p.y - v.p.y) < (innerWidth < 600 ? 55 : 70));
       c ? (c.m.push(v), c.n += v.n) : cl.push({p: v.p, n: v.n, m: [v]});
     });
     cl.forEach(c => {
       if (c.m.length === 1) {
         const g = c.m[0].g;
-        marcas.push(mapa.marca(g.la, g.lo, pino(g, c.n), g.n, () => { ativo = g; pintaLista(g); desenha(); }));
+        marcas.push(mapa.marca(g.la, g.lo, pino(g, c.n), g.n, () => abre(g)));
       } else {
         const lat = c.m.reduce((a, v) => a + v.g.la, 0) / c.m.length, lon = c.m.reduce((a, v) => a + v.g.lo, 0) / c.m.length;
         marcas.push(mapa.marca(lat, lon, '<div class="pino grupo"><b>' + c.n + '</b><span>imóveis</span></div>', c.n + ' imóveis',
-          () => mapa.enquadra(c.m.map(v => [v.g.la, v.g.lo]))));
+          () => { fecha(); mapa.enquadra(c.m.map(v => [v.g.la, v.g.lo])); }));
       }
     });
     document.getElementById('mapaConta').textContent = total + (total===1?' imóvel':' imóveis');
   }
   function iniciar(motor){
     mapa = motor();
-    mapa.pronto(() => { desenha(); mapa.enquadra(G.map(g => [g.la, g.lo])); mapa.aoZoom(desenha); });
+    mapa.pronto(() => { desenha(); mapa.enquadra(G.map(g => [g.la, g.lo])); mapa.aoZoom(desenha); mapa.aoClicar(fecha); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fecha(); });
+    const quadro = document.getElementById('mapaCaixa'), cheia = document.getElementById('mapaCheia');
+    if (quadro.requestFullscreen) {
+      cheia.hidden = false;
+      cheia.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : quadro.requestFullscreen());
+    }
     caixa.querySelectorAll('.mapa-chips button').forEach(b => b.addEventListener('click', () => {
       caixa.querySelectorAll('.mapa-chips button').forEach(x => x.classList.toggle('on', x === b));
-      filtro = b.dataset.t; ativo = null; desenha();
-      document.getElementById('mapaLista').innerHTML = '<p class="mapa-dica">Toque num marcador para ver os imóveis daquele local.</p>';
+      filtro = b.dataset.t; ativo = null; document.getElementById('mapaLista').hidden = true; desenha();
     }));
   }
   // O mapa só é baixado quando a seção chega perto da tela: a home segue leve.
