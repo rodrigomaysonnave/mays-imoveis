@@ -469,28 +469,39 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     </a>
     </div></div>
         </section>
-        <section class="secao vitrine">
-          <div class="secao-barra"><h2>Apartamentos selecionados</h2><span>1 imóvel</span></div>
-          <div class="grade">
-    <div class="cartao-caixa">
-    <button type="button" class="cartao-fav" data-fav="imovel-a-venda-mi-0012" data-cod="MI-0012" title="Guardar nos favoritos" aria-label="Guardar nos favoritos"><span aria-hidden="true">♥</span></button>
-    <a class="cartao" href="./imovel/imovel-a-venda-mi-0012/">
-      <div class="cartao-foto">
-        <img src="fotos/MI-0012-1791377301956-331gve-480.webp" data-fotos="fotos/MI-0012-1791377299181-umysik_thumb.jpg|fotos/MI-0012-1791377300815-l5nz0y_thumb.jpg|fotos/MI-0012-1791377301412-6qtr5j_thumb.jpg|fotos/MI-0012-1791377305857-pxu111_thumb.jpg|fotos/MI-0012-1791377304206-fba4mm_thumb.jpg" alt="Apartamento 2 Dormitórios no São Gonçalo" loading="lazy" width="480" height="320"><button type="button" class="cartao-seta cartao-ant" aria-label="Foto anterior">&#8249;</button><button type="button" class="cartao-seta cartao-prox" aria-label="Próxima foto">&#8250;</button><span class="cartao-pontos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        
-      </div>
-      <div class="cartao-corpo">
-        <div class="cartao-local">São Gonçalo · Pelotas</div>
-        <div class="cartao-titulo">
-          <h3>Apartamento 2 Dormitórios no São Gonçalo</h3>
-          <span class="cartao-ref">MI-0012</span>
-        </div>
-        <div class="cartao-itens"><span><b>2</b> dorm</span><span><b>1</b> banh</span><span><b>1</b> vaga</span><span><b>61,5 m²</b></span></div>
-        <div class="cartao-preco">R$ 280.000</div>
-      </div>
-    </a>
-    </div></div>
-        </section></div>
+<section class="secao vitrine" id="meusFav" hidden>
+  <div class="secao-barra"><h2>Seus favoritos</h2><span id="meusFavConta"></span></div>
+  <div class="grade" id="meusFavGrade"></div>
+</section>
+<script>
+(function () {
+  var pagina = null;
+  function atualizar() {
+    var favs = window.MaysFavoritos ? window.MaysFavoritos.ler() : [];
+    var secao = document.getElementById('meusFav');
+    if (!favs.length) { secao.hidden = true; return; }
+    pagina = pagina || fetch('favoritos.html').then(function (r) {
+      if (!r.ok) throw 0; return r.text();
+    }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+    pagina.then(function (doc) {
+      var atuais = window.MaysFavoritos.ler(), grade = document.getElementById('meusFavGrade');
+      grade.textContent = '';
+      doc.querySelectorAll('#favGrade .cartao-caixa').forEach(function (c) {
+        var b = c.querySelector('[data-fav]');
+        if (!b || atuais.indexOf(b.dataset.fav) < 0) return;
+        var copia = document.importNode(c, true), h = copia.querySelector('[data-fav]');
+        copia.hidden = false; h.classList.add('on'); h.title = 'Tirar dos favoritos'; h.setAttribute('aria-pressed', 'true');
+        grade.appendChild(copia);
+      });
+      var n = grade.children.length;
+      secao.hidden = !n;
+      document.getElementById('meusFavConta').textContent = n + (n === 1 ? ' imóvel' : ' imóveis');
+    }).catch(function () { pagina = null; });
+  }
+  document.addEventListener('favoritos', atualizar);
+})();
+</script>
+</div>
 
   <!-- Resultado da busca. Fica escondido até alguém filtrar ou pesquisar: a
        home é uma seleção, e a lista completa é o que se pede quando a seleção
