@@ -729,7 +729,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
           '<p>' + (gravou ? 'O corretor já tem o seu contato.' : '') + ' Abrimos o WhatsApp para você receber as plantas e as condições agora.</p>' +
           '<a class="btn js-wa" target="_blank" rel="noopener" href="' + url + '">Abrir o WhatsApp</a></div>';
         if (janela && !janela.closed) { janela.location.href = url; }
-        else if (celular) { setTimeout(function () { window.location.href = url; }, 300); }
+        else if (celular) { setTimeout(function () { (window.top || window).location.href = url; }, 300); }
         else { window.open(url, '_blank'); }
       });
   });

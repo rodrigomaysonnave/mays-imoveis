@@ -1006,7 +1006,7 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
     var telefone = document.getElementById('telefone').value.trim();
     var msg = 'Olá, quero agendar uma visita ao decorado do Zabaleta Milano.\nNome: ' + nome + '\nTelefone: ' + telefone;
     var url = 'https://wa.me/5553981041499?text=' + encodeURIComponent(msg);
-    if (window.innerWidth < 768) { window.location.href = url; } else { window.open(url, '_blank'); }
+    if (window.innerWidth < 768) { (window.top || window).location.href = url; } else { window.open(url, '_blank'); }
   });
 </script>
 
