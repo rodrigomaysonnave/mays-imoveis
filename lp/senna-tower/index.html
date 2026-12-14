@@ -128,6 +128,11 @@ figcaption{padding:9px 2px 4px;font-size:12px;letter-spacing:.06em;color:var(--s
 @media(max-width:760px){.nivel{grid-template-columns:1fr;gap:12px}.cota{border-right:0;text-align:left;padding:0 0 4px 22px}.cota::after{left:0;top:16px}.cota b{font-size:42px}.nivel .corpo{padding-bottom:56px}}
 
 
+.quem .wrap{display:flex;align-items:center;gap:44px;max-width:860px}
+.quem img{width:200px;flex-shrink:0;border:1px solid var(--linha)}
+.quem p{color:var(--sec);margin-bottom:24px}
+@media(max-width:700px){.quem .wrap{flex-direction:column;text-align:center;gap:28px}.quem img{width:180px}}
+
 .dossie{position:relative;isolation:isolate}
 .dossie>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .dossie::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--fundo),rgba(10,10,12,.82) 30%,rgba(10,10,12,.9))}
@@ -359,6 +364,16 @@ enviar('formulario', f.getAttribute('aria-label') || f.id || 'Formulário');
 <div class="corpo"><h3>Convivência</h3><p>Piscina em balanço de borda infinita, wine bar e espaço gourmet.</p><div class="galeria"><figure class=""><a class="zoom" href="img/piscina-balanco.webp"><img src="img/piscina-balanco.webp" srcset="img/piscina-balanco-p.webp 900w, img/piscina-balanco.webp 1200w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="1500" alt="Piscina em balanço" loading="lazy" decoding="async"></a><figcaption>Piscina em balanço</figcaption></figure><figure class=""><a class="zoom" href="img/deck.webp"><img src="img/deck.webp" srcset="img/deck-p.webp 900w, img/deck.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1097" alt="Deck" loading="lazy" decoding="async"></a><figcaption>Deck</figcaption></figure></div></div></article><article class="nivel"><div class="cota"><b>30 m</b><span>10º andar</span></div>
 <div class="corpo"><h3>Família</h3><p>Piscina de frente para o mar e, na face da Mata Atlântica, o bosque com a Árvore da Vida.</p><div class="galeria"><figure class=""><a class="zoom" href="img/piscina-familia.webp"><img src="img/piscina-familia.webp" srcset="img/piscina-familia-p.webp 900w, img/piscina-familia.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1097" alt="Piscina frente mar" loading="lazy" decoding="async"></a><figcaption>Piscina frente mar</figcaption></figure><figure class=""><a class="zoom" href="img/arvore.webp"><img src="img/arvore.webp" srcset="img/arvore-p.webp 900w, img/arvore.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1046" alt="Árvore da Vida" loading="lazy" decoding="async"></a><figcaption>Árvore da Vida</figcaption></figure><figure class=""><a class="zoom" href="img/quadra.webp"><img src="img/quadra.webp" srcset="img/quadra-p.webp 900w, img/quadra.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1067" alt="Quadra e lago" loading="lazy" decoding="async"></a><figcaption>Quadra e lago</figcaption></figure><figure class=""><a class="zoom" href="img/quiosque.webp"><img src="img/quiosque.webp" srcset="img/quiosque-p.webp 900w, img/quiosque.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1093" alt="Quiosque" loading="lazy" decoding="async"></a><figcaption>Quiosque</figcaption></figure></div></div></article><article class="nivel"><div class="cota"><b>0 m</b><span>Térreo</span></div>
 <div class="corpo"><h3>A chegada</h3><p>Espaço Senna e restaurantes abertos à cidade. Para o morador, um hall com água e jardim.</p><div class="galeria"><figure class=""><a class="zoom" href="img/hall-externo.webp"><img src="img/hall-externo.webp" srcset="img/hall-externo-p.webp 900w, img/hall-externo.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1094" alt="Acesso" loading="lazy" decoding="async"></a><figcaption>Acesso</figcaption></figure><figure class=""><a class="zoom" href="img/hall.webp"><img src="img/hall.webp" srcset="img/hall-p.webp 900w, img/hall.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1059" alt="Hall residencial" loading="lazy" decoding="async"></a><figcaption>Hall residencial</figcaption></figure><figure class="larga"><a class="zoom" href="img/embas-fundos.webp"><img src="img/embas-fundos.webp" srcset="img/embas-fundos-p.webp 900w, img/embas-fundos.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" width="2000" height="1000" alt="Embasamento" loading="lazy" decoding="async"></a><figcaption>Embasamento</figcaption></figure></div></div></article></div>
+</div></section>
+
+<section class="bloco quem" aria-label="Quem atende você"><div class="wrap">
+  <img src="img/corretor-rodrigo.webp" alt="Rodrigo Maysonnave Fernandes, corretor de imóveis" loading="lazy" decoding="async">
+  <div>
+    <span class="olho">Quem atende você</span>
+    <h3>Rodrigo Maysonnave</h3>
+    <p>Corretor de imóveis de alto padrão e perito avaliador certificado, CRECI-RS 61.580. Atendimento direto, do primeiro contato à assinatura, sem call center no meio do caminho.</p>
+    <a class="btn vazado" target="_blank" rel="noopener" href="https://wa.me/5553981041499?text=Ol%C3%A1%2C%20Rodrigo.%20Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Senna%20Tower.">Falar com Rodrigo</a>
+  </div>
 </div></section>
 
 <section class="bloco dossie" id="dossie">
