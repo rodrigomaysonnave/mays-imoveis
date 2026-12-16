@@ -18,7 +18,7 @@ header{padding:22px;text-align:center}header img{height:34px;filter:brightness(0
 h1{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
 .sobre{color:var(--ouro);font-weight:600;margin-bottom:14px}
 .hero p.lead{color:#d9cdb8;font-size:18px;margin-bottom:28px}
-video{width:100%;aspect-ratio:4/5;border-radius:16px;display:block;background:#000}
+.motion{width:100%;height:auto;aspect-ratio:4/5;border-radius:16px;display:block;background:#000}
 .btn{display:inline-block;background:var(--ouro);color:var(--escuro);font:800 16px Inter,sans-serif;padding:16px 28px;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
 section{padding:68px 0}
 h2{font-size:clamp(28px,3.5vw,38px);margin-bottom:28px}
@@ -39,7 +39,7 @@ input{padding:15px;border:1px solid #cdbfa8;border-radius:8px;font:16px Inter,sa
 footer{text-align:center;padding:36px 22px;font-size:13px;color:#9d9484}
 .ficha{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ficha>div{background:#fff;border-radius:16px;padding:24px}.ficha td+td{white-space:normal;text-align:right;max-width:200px}.ass{font:600 20px "Playfair Display",serif;color:#fff;margin-bottom:6px}
 .nota{font-size:13px;color:#7a6f5c;margin-top:18px}
-@media(max-width:820px){.hero,.lotes,.duas,.ficha{grid-template-columns:1fr}.hero{gap:30px}.hero video{max-width:500px;margin:0 auto}.nums{grid-template-columns:1fr 1fr}.nums b{font-size:26px}}
+@media(max-width:820px){.hero,.lotes,.duas,.ficha{grid-template-columns:1fr}.hero{gap:30px}.hero .motion{max-width:500px;margin:0 auto}.nums{grid-template-columns:1fr 1fr}.nums b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@ footer{text-align:center;padding:36px 22px;font-size:13px;color:#9d9484}
       <h1>1.313 m² na esquina da Dom Joaquim, com altura de até 25 metros</h1>
       <p class="lead">Três lotes vizinhos que formam uma frente de cerca de 52 metros para a avenida. Veja no vídeo as medidas de cada um.</p>
     </div>
-    <video src="img/motion.mp4" poster="img/poster.jpg" autoplay muted loop playsinline controls></video>
+    <img class="motion" src="img/motion.webp" width="1080" height="1350" alt="Animação do terreno com as medidas de cada lote">
   </div>
 </div>
 
